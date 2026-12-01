@@ -28,7 +28,7 @@
     /* HEADER RESPONSIVO */
     header { 
       display: flex; justify-content: space-between; align-items: flex-start; 
-      margin-bottom: 20px; gap: 10px; position: relative;
+      margin-bottom: 16px; gap: 10px; position: relative;
     }
     .header-text { flex: 1; }
     h1 { font-size: 1.5rem; margin: 0; font-weight: 900; text-transform: uppercase; color: #0f172a; line-height: 1.1; }
@@ -75,6 +75,29 @@
       0% { left: -60%; }
       15% { left: 120%; }
       100% { left: 120%; }
+    }
+
+    /* SELECTOR DE PERSONAS */
+    .guests-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: white; padding: 8px 12px; border-radius: 16px;
+      border: 1px solid #e2e8f0; margin-bottom: 10px; gap: 8px;
+    }
+    .guests-label {
+      font-size: 0.78rem; font-weight: 800; color: var(--text);
+      display: flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .guests-options {
+      display: flex; gap: 4px;
+    }
+    .guest-btn {
+      background: #f1f5f9; border: 1px solid #e2e8f0; color: var(--text);
+      border-radius: 10px; padding: 6px 10px; font-size: 0.75rem; font-weight: 800;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .guest-btn.active {
+      background: var(--selected); color: white; border-color: var(--selected);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
     }
 
     /* TOAST ERROR */
@@ -146,10 +169,21 @@
   <header>
     <div class="header-text">
       <h1>Disponibilidad</h1>
-      <h4>Elegí fecha de inicio y fin • Directo sin comisión</h4>
+      <h4>Elegí cantidad de personas y fechas</h4>
     </div>
     <a href="/" class="btn-home-top">🏡 Ver Depto</a>
   </header>
+
+  <div class="guests-bar">
+    <span class="guests-label">👥 Personas</span>
+    <div class="guests-options" id="guestsOptions">
+      <button type="button" class="guest-btn active" data-guests="2" onclick="setGuests(2)">1-2</button>
+      <button type="button" class="guest-btn" data-guests="3" onclick="setGuests(3)">3</button>
+      <button type="button" class="guest-btn" data-guests="4" onclick="setGuests(4)">4</button>
+      <button type="button" class="guest-btn" data-guests="5" onclick="setGuests(5)">5</button>
+      <button type="button" class="guest-btn" data-guests="6" onclick="setGuests(6)">6</button>
+    </div>
+  </div>
 
   <div class="month-nav">
     <button class="nav-btn" onclick="changeMonth(-1)">❮</button>
@@ -191,6 +225,7 @@
 <script>
   let currentMonth = new Date(); currentMonth.setDate(1);
   let startSelection = null, endSelection = null;
+  let selectedGuests = 2;
   let unavailableDates = [];
   let preciosPorDia = {};
   const MI_TELEFONO = "543515472701";
@@ -205,6 +240,27 @@
     if (touchstartX - touchendX > 50) changeMonth(1);
     if (touchendX - touchstartX > 50) changeMonth(-1);
   });
+
+  function setGuests(num) {
+    selectedGuests = num;
+    document.querySelectorAll('.guest-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.guests) === num);
+    });
+    renderCalendar();
+    updateBar();
+  }
+
+  function getPrecioDia(iso) {
+    const info = preciosPorDia[iso];
+    if (!info) return null;
+    if (info.tarifas && info.tarifas[String(selectedGuests)] != null) {
+      return Number(info.tarifas[String(selectedGuests)]);
+    }
+    if (info.precio != null) {
+      return Number(info.precio);
+    }
+    return null;
+  }
 
   async function loadData() {
     const v = Date.now();
@@ -245,8 +301,8 @@
       const card = document.createElement("div");
       card.className = "day";
 
-      const infoDia = preciosPorDia[iso];
-      const precioHtml = infoDia ? `<span class="price-tag">R$${infoDia.precio}</span>` : "";
+      const precio = getPrecioDia(iso);
+      const precioHtml = precio != null ? `<span class="price-tag">R$${precio}</span>` : "";
       card.innerHTML = `<span>${day}</span>${precioHtml}`;
 
       if (dateObj < today || unavailableDates.includes(iso)) {
@@ -301,11 +357,12 @@
     while (curr <= last) {
       const iso = toISO(curr);
       dias++;
+      const precio = getPrecioDia(iso);
       const info = preciosPorDia[iso];
-      if (info && info.precio) {
-        total += Number(info.precio);
+      if (precio != null) {
+        total += precio;
         diasConPrecio++;
-        if (info.minimo_noches && Number(info.minimo_noches) > maxMinimoNoches) {
+        if (info && info.minimo_noches && Number(info.minimo_noches) > maxMinimoNoches) {
           maxMinimoNoches = Number(info.minimo_noches);
         }
       }
@@ -345,33 +402,33 @@
       link.classList.remove("disabled");
 
       const fechaIniFmt = startSelection.split("-").reverse().join("/");
+      const labelPersonas = selectedGuests === 2 ? "hasta 2 pers." : `${selectedGuests} pers.`;
 
       if (endSelection) {
         const fechaFinFmt = endSelection.split("-").reverse().join("/");
         const calc = calcularRango(startSelection, endSelection);
 
-        const totalTexto = calc.completo ? formatBRL(calc.total) : "Consultar tarifa";
-        priceLabel.innerText = totalTexto;
+        priceLabel.innerText = calc.completo ? formatBRL(calc.total) : "Consultar tarifa";
 
         if (calc.dias < calc.maxMinimoNoches) {
-          countLabel.innerText = `${calc.dias} días (mín. ${calc.maxMinimoNoches} noches)`;
+          countLabel.innerText = `${calc.dias} días • ${labelPersonas} (mín. ${calc.maxMinimoNoches} noches)`;
           countLabel.style.color = "#dc2626";
         } else {
-          countLabel.innerText = `${calc.dias} ${calc.dias === 1 ? "día" : "días"} • Directo sin comisión`;
+          countLabel.innerText = `${calc.dias} ${calc.dias === 1 ? "día" : "días"} • ${labelPersonas}`;
           countLabel.style.color = "var(--selected)";
         }
 
-        const detallePrecioWpp = calc.completo ? ` — Total directo: ${formatBRL(calc.total)}` : "";
-        const textoWpp = `¡Hola! Quiero reservar del ${fechaIniFmt} al ${fechaFinFmt} (${calc.dias} días)${detallePrecioWpp}.`;
+        const detallePrecioWpp = calc.completo ? ` — Total: ${formatBRL(calc.total)}` : "";
+        const textoWpp = `¡Hola! Quiero reservar del ${fechaIniFmt} al ${fechaFinFmt} (${calc.dias} días, ${labelPersonas})${detallePrecioWpp}.`;
         link.href = `https://wa.me/${MI_TELEFONO}?text=${encodeURIComponent(textoWpp)}`;
       } else {
-        const infoUnDia = preciosPorDia[startSelection];
-        priceLabel.innerText = infoUnDia ? `${formatBRL(infoUnDia.precio)} / noche` : "Elegí fecha fin";
-        countLabel.innerText = "1 día seleccionado (tocá fecha fin)";
+        const precioUnDia = getPrecioDia(startSelection);
+        priceLabel.innerText = precioUnDia != null ? `${formatBRL(precioUnDia)} / noche` : "Elegí fecha fin";
+        countLabel.innerText = `1 día (${labelPersonas}) • Elegí fin`;
         countLabel.style.color = "var(--selected)";
 
-        const detalleUnDia = infoUnDia ? ` (${formatBRL(infoUnDia.precio)}/noche)` : "";
-        const textoWpp = `¡Hola! Quiero consultar disponibilidad y tarifa desde el ${fechaIniFmt}${detalleUnDia}.`;
+        const detalleUnDia = precioUnDia != null ? ` (${formatBRL(precioUnDia)}/noche)` : "";
+        const textoWpp = `¡Hola! Quiero consultar disponibilidad y tarifa desde el ${fechaIniFmt} para ${labelPersonas}${detalleUnDia}.`;
         link.href = `https://wa.me/${MI_TELEFONO}?text=${encodeURIComponent(textoWpp)}`;
       }
     } else {
