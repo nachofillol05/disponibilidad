@@ -1,5 +1,6 @@
 {
   "moneda": "BRL",
+  "limpieza": 0,
   "rangos": [
     {
       "desde": "2026-12-01",
