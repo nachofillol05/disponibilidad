@@ -19,58 +19,32 @@
     * { box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
-      margin: 0; background: var(--bg); color: var(--text); padding: 15px;
-      min-height: 100vh; padding-bottom: 120px; overflow-x: hidden;
+      margin: 0; background: var(--bg); color: var(--text); padding: 10px;
+      min-height: 100vh; padding-bottom: 125px; overflow-x: hidden;
     }
 
-    .container { max-width: 420px; margin: 0 auto; }
+    .container { max-width: 440px; margin: 0 auto; }
 
-    /* HEADER RESPONSIVO */
     header { 
       display: flex; justify-content: space-between; align-items: flex-start; 
-      margin-bottom: 16px; gap: 10px; position: relative;
+      margin-bottom: 14px; gap: 10px; position: relative;
     }
     .header-text { flex: 1; }
-    h1 { font-size: 1.5rem; margin: 0; font-weight: 900; text-transform: uppercase; color: #0f172a; line-height: 1.1; }
-    h4 { margin: 5px 0 0 0; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    h1 { font-size: 1.45rem; margin: 0; font-weight: 900; text-transform: uppercase; color: #0f172a; line-height: 1.1; }
+    h4 { margin: 4px 0 0 0; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
 
     .btn-home-top {
-      background: white;
-      color: #0284c7;
-      padding: 8px 16px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-size: 0.75rem;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15); 
-      border: 2px solid #e0f2fe;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
+      background: white; color: #0284c7; padding: 8px 14px; border-radius: 14px;
+      text-decoration: none; font-size: 0.75rem; font-weight: 800;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15); border: 2px solid #e0f2fe;
+      white-space: nowrap; display: flex; align-items: center; gap: 6px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;
     }
-
-    .btn-home-top:active {
-      transform: scale(0.95);
-      background: #f0f9ff;
-      border-color: #bae6fd;
-    }
-
+    .btn-home-top:active { transform: scale(0.95); background: #f0f9ff; border-color: #bae6fd; }
     .btn-home-top::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 20%;
-      height: 200%;
-      background: rgba(255, 255, 255, 0.8);
-      transform: rotate(30deg);
-      animation: shine-button 4s infinite;
+      content: ""; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%;
+      background: rgba(255, 255, 255, 0.8); transform: rotate(30deg); animation: shine-button 4s infinite;
     }
-
     @keyframes shine-button {
       0% { left: -60%; }
       15% { left: 120%; }
@@ -87,9 +61,7 @@
       font-size: 0.78rem; font-weight: 800; color: var(--text);
       display: flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-    .guests-options {
-      display: flex; gap: 4px;
-    }
+    .guests-options { display: flex; gap: 4px; }
     .guest-btn {
       background: #f1f5f9; border: 1px solid #e2e8f0; color: var(--text);
       border-radius: 10px; padding: 6px 10px; font-size: 0.75rem; font-weight: 800;
@@ -104,7 +76,7 @@
     #toastError {
       position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
       background: #1e293b; color: white; padding: 12px 20px; border-radius: 15px;
-      font-weight: 600; font-size: 0.8rem; z-index: 2000; width: 85%; max-width: 380px; text-align: center;
+      font-weight: 600; font-size: 0.8rem; z-index: 2000; width: 88%; max-width: 380px; text-align: center;
       transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
     }
     #toastError.show { transform: translateX(-50%) translateY(0); }
@@ -112,53 +84,76 @@
     /* CALENDARIO */
     .month-nav {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; background: white; padding: 8px; border-radius: 16px; border: 1px solid #e2e8f0;
+      margin-bottom: 10px; background: white; padding: 8px; border-radius: 16px; border: 1px solid #e2e8f0;
     }
     .month-nav h2 { margin: 0; font-size: 0.95rem; text-transform: capitalize; color: var(--selected); }
     .nav-btn { background: #f1f5f9; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
 
     .calendar-container { touch-action: pan-y; }
-
-    .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.6rem; color: var(--muted); margin-bottom: 8px; font-weight: 800; }
-    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.62rem; color: var(--muted); margin-bottom: 6px; font-weight: 800; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 
     .day {
-      aspect-ratio: 1; background: white; border-radius: 8px;
+      min-height: 52px; background: white; border-radius: 9px;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      cursor: pointer; border: 1px solid #e2e8f0; font-size: 0.85rem; font-weight: 700;
-      padding: 2px; line-height: 1.1;
+      cursor: pointer; border: 1px solid #e2e8f0; font-size: 0.95rem; font-weight: 800;
+      padding: 3px 1px; line-height: 1.15; position: relative;
     }
     .day .price-tag {
-      font-size: 0.52rem; font-weight: 600; color: #059669; margin-top: 2px; letter-spacing: -0.2px;
+      font-size: 0.95rem; font-weight: 700; color: #059669; margin-top: 2px; letter-spacing: -0.3px;
     }
     .day.unavailable { background: #f1f5f9; color: #cbd5e1; text-decoration: line-through; cursor: not-allowed; }
     .day.unavailable .price-tag { display: none; }
+
+    /* Día con triángulo rojo arriba / verde abajo: disponible para entrar (check-in) */
+    .day.checkin-only {
+      background: linear-gradient(135deg, #f1f5f9 36%, #ffffff 36%);
+      border-top: 1.5px dashed #94a3b8;
+    }
+
+    /* Día con triángulo verde arriba / rojo abajo: disponible SOLO para salir (check-out) */
+    .day.checkout-candidate {
+      background: linear-gradient(135deg, #ffffff 55%, #f1f5f9 55%);
+      color: var(--selected);
+      border: 1.5px dashed #38bdf8;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .day.checkout-candidate .price-tag {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #0284c7;
+    }
+
     .day.empty { background: transparent; border: none; cursor: default; }
     
-    .day.range-start, .day.range-end { background: var(--selected) !important; color: white; border-color: var(--selected); }
-    .day.range-start .price-tag, .day.range-end .price-tag { color: #e0f2fe; }
+    .day.range-start, .day.range-end {
+      background: var(--selected) !important; color: white !important;
+      border-color: var(--selected) !important; text-decoration: none !important;
+    }
+    .day.range-start .price-tag, .day.range-end .price-tag { color: #e0f2fe; display: block; }
     .day.range-middle { background: var(--selected-light); color: var(--selected); border-radius: 0; }
     .day.range-middle .price-tag { color: #0369a1; }
 
-    .legend { display: flex; justify-content: center; gap: 10px; margin-top: 15px; font-size: 0.65rem; color: var(--muted); font-weight: 600; }
-    .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 2px; }
+    .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 3px; }
 
     /* REVIEWS */
     .reviews-slider {
-      margin-top: 20px; background: white; border-radius: 20px; padding: 15px; border: 1px solid #e2e8f0; text-align: center;
+      margin-top: 18px; background: white; border-radius: 20px; padding: 15px; border: 1px solid #e2e8f0; text-align: center;
     }
     .review-slide { background: #f8fafc; padding: 10px; border-radius: 12px; min-height: 100px; font-size: 0.75rem; }
 
     /* ACTION BAR */
     .action-bar {
-      position: fixed; bottom: -120px; left: 50%; transform: translateX(-50%);
-      width: 92%; max-width: 400px; background: white; padding: 12px 18px; border-radius: 20px;
+      position: fixed; bottom: -130px; left: 50%; transform: translateX(-50%);
+      width: 94%; max-width: 420px; background: white; padding: 12px 16px; border-radius: 20px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      transition: all 0.4s ease; z-index: 1000; border: 1px solid #e2e8f0; box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      transition: all 0.4s ease; z-index: 1000; border: 1px solid #e2e8f0; box-shadow: 0 8px 20px rgba(0,0,0,0.14);
     }
-    .action-bar.visible { bottom: 20px; }
-    .btn-wpp { background: #22c55e; color: white; text-decoration: none; padding: 11px 16px; border-radius: 12px; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; white-space: nowrap; }
-    .btn-wpp.disabled { background: #94a3b8; pointer-events: none; }
+    .action-bar.visible { bottom: 16px; }
+    .btn-wpp { background: #22c55e; color: white; text-decoration: none; padding: 12px 16px; border-radius: 12px; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -169,19 +164,18 @@
   <header>
     <div class="header-text">
       <h1>Disponibilidad</h1>
-      <h4>Elegí cantidad de personas y fechas</h4>
+      <h4>Elegí cantidad de personas, entrada y salida</h4>
     </div>
-    <a href="/" class="btn-home-top">🏡 Ver Depto</a>
+    <a href="/" class="btn-home-top">Ver Depto</a>
   </header>
 
   <div class="guests-bar">
-    <span class="guests-label">👥 Personas</span>
+    <span class="guests-label">Personas</span>
     <div class="guests-options" id="guestsOptions">
       <button type="button" class="guest-btn active" data-guests="2" onclick="setGuests(2)">1-2</button>
       <button type="button" class="guest-btn" data-guests="3" onclick="setGuests(3)">3</button>
       <button type="button" class="guest-btn" data-guests="4" onclick="setGuests(4)">4</button>
       <button type="button" class="guest-btn" data-guests="5" onclick="setGuests(5)">5</button>
-      <button type="button" class="guest-btn" data-guests="6" onclick="setGuests(6)">6</button>
     </div>
   </div>
 
@@ -199,8 +193,9 @@
   </div>
 
   <div class="legend">
-    <span><span class="dot" style="background: white; border:1px solid #ddd"></span>Libre</span>
+    <span><span class="dot" style="background: white; border:1px solid #ddd"></span>Libre (R$)</span>
     <span><span class="dot" style="background: #cbd5e1"></span>Ocupado</span>
+    <span><span class="dot" style="background: white; border:1.5px dashed #38bdf8"></span>Solo salida</span>
     <span><span class="dot" style="background: var(--selected-light)"></span>Seleccionado</span>
   </div>
 
@@ -215,9 +210,9 @@
 </div>
 
 <div id="actionBar" class="action-bar">
-  <div>
-    <div id="priceLabel" style="font-weight:900; font-size:1.1rem; color:#0f172a; line-height:1.1;">-</div>
-    <div id="countLabel" style="font-size:0.65rem; color:var(--selected); font-weight:700; margin-top:2px;">0 días</div>
+  <div style="min-width: 0;">
+    <div id="priceLabel" style="font-weight:900; font-size:1.15rem; color:#0f172a; line-height:1.1;">-</div>
+    <div id="countLabel" style="font-size:0.68rem; color:var(--selected); font-weight:700; margin-top:3px; line-height:1.2;">0 noches</div>
   </div>
   <a id="wppLink" href="#" target="_blank" class="btn-wpp" onclick="if(this.href.includes('#')) return false;">RESERVAR</a>
 </div>
@@ -227,11 +222,13 @@
   let startSelection = null, endSelection = null;
   let selectedGuests = 2;
   let unavailableDates = [];
+  let checkoutOnlyDates = [];
+  let checkinOnlyDates = [];
   let preciosPorDia = {};
+  let tasaLimpieza = 0;
   const MI_TELEFONO = "543515472701";
   const today = new Date(); today.setHours(0,0,0,0);
 
-  // Lógica de Swipe
   let touchstartX = 0, touchendX = 0;
   const swipeArea = document.getElementById('swipeArea');
   swipeArea.addEventListener('touchstart', e => touchstartX = e.changedTouches[0].screenX);
@@ -269,10 +266,22 @@
         fetch("/availability.json?v=" + v),
         fetch("/data/precios.json?v=" + v)
       ]);
-      if (resDisp.ok) unavailableDates = await resDisp.json();
+      if (resDisp.ok) {
+        const dispData = await resDisp.json();
+        if (Array.isArray(dispData)) {
+          unavailableDates = dispData;
+          checkoutOnlyDates = [];
+          checkinOnlyDates = [];
+        } else {
+          unavailableDates = dispData.unavailable || [];
+          checkoutOnlyDates = dispData.checkout_only || [];
+          checkinOnlyDates = dispData.checkin_only || [];
+        }
+      }
       if (resPrecios.ok) {
         const dataPrecios = await resPrecios.json();
         preciosPorDia = dataPrecios.precios_por_dia || {};
+        tasaLimpieza = Number(dataPrecios.limpieza) || 0;
       }
     } catch (e) {}
     renderCalendar();
@@ -280,6 +289,20 @@
 
   function formatBRL(valor) {
     return "R$ " + Number(valor).toLocaleString("es-AR", { maximumFractionDigits: 0 });
+  }
+
+  function formatCellPrice(valor) {
+    return "$" + Number(valor).toLocaleString("es-AR", { maximumFractionDigits: 0 });
+  }
+
+  function checkIfStayIsFree(start, end) {
+    let curr = new Date(start + "T00:00:00");
+    const last = new Date(end + "T00:00:00");
+    while (curr < last) {
+      if (unavailableDates.includes(toISO(curr))) return false;
+      curr.setDate(curr.getDate() + 1);
+    }
+    return !unavailableDates.includes(end) || checkoutOnlyDates.includes(end);
   }
 
   function renderCalendar() {
@@ -301,24 +324,55 @@
       const card = document.createElement("div");
       card.className = "day";
 
-      const precio = getPrecioDia(iso);
-      const precioHtml = precio != null ? `<span class="price-tag">R$${precio}</span>` : "";
-      card.innerHTML = `<span>${day}</span>${precioHtml}`;
+      const isPast = dateObj < today;
+      const isUnavailable = unavailableDates.includes(iso);
+      const isCheckoutOnly = checkoutOnlyDates.includes(iso);
+      const isCheckinOnly = checkinOnlyDates.includes(iso);
+      const canActAsCheckout = !isPast && isCheckoutOnly && startSelection && !endSelection && iso > startSelection && checkIfStayIsFree(startSelection, iso);
 
-      if (dateObj < today || unavailableDates.includes(iso)) {
+      const precio = getPrecioDia(iso);
+      let tagHtml = "";
+      if (canActAsCheckout || (iso === endSelection && isCheckoutOnly)) {
+        tagHtml = `<span class="price-tag">Salida</span>`;
+      } else if (precio != null) {
+        tagHtml = `<span class="price-tag">${formatCellPrice(precio)}</span>`;
+      }
+      card.innerHTML = `<span>${day}</span>${tagHtml}`;
+
+      if (isPast || (isUnavailable && !canActAsCheckout && iso !== endSelection)) {
         card.classList.add("unavailable");
+        if (isCheckoutOnly && !isPast) {
+          card.onclick = () => showToastError("ℹ Ese día entra una reserva por la tarde; solo podés elegirlo como fecha de salida");
+        }
       } else {
+        if (isCheckinOnly && !isUnavailable) card.classList.add("checkin-only");
+        if (canActAsCheckout) card.classList.add("checkout-candidate");
         if (iso === startSelection) card.classList.add("range-start");
         if (iso === endSelection) card.classList.add("range-end");
         if (startSelection && endSelection && iso > startSelection && iso < endSelection) card.classList.add("range-middle");
 
         card.onclick = () => {
-          if (iso === startSelection || iso === endSelection) { startSelection = null; endSelection = null; }
-          else if (!startSelection || (startSelection && endSelection)) { startSelection = iso; endSelection = null; }
-          else {
-            if (iso < startSelection) startSelection = iso;
-            else if (checkIfRangeIsFree(startSelection, iso)) endSelection = iso;
-            else { showToastError("⚠ No podés elegir un rango con días ocupados en medio"); return; }
+          if (iso === startSelection || iso === endSelection) {
+            startSelection = null; endSelection = null;
+          } else if (!startSelection || (startSelection && endSelection)) {
+            if (isUnavailable) {
+              showToastError("ℹ Ese día solo está disponible como fecha de salida");
+              return;
+            }
+            startSelection = iso; endSelection = null;
+          } else {
+            if (iso < startSelection) {
+              if (isUnavailable) {
+                showToastError("ℹ Ese día solo está disponible como fecha de salida");
+                return;
+              }
+              startSelection = iso;
+            } else if (checkIfStayIsFree(startSelection, iso)) {
+              endSelection = iso;
+            } else {
+              showToastError("⚠ No podés elegir un rango con días ocupados en medio");
+              return;
+            }
           }
           renderCalendar();
           updateBar();
@@ -337,31 +391,22 @@
     }
   });
 
-  function checkIfRangeIsFree(start, end) {
-    let curr = new Date(start + "T00:00:00"), last = new Date(end + "T00:00:00");
-    while (curr <= last) {
-      if (unavailableDates.includes(toISO(curr))) return false;
-      curr.setDate(curr.getDate() + 1);
-    }
-    return true;
-  }
-
-  function calcularRango(start, end) {
+  function calcularEstadia(start, end) {
     let curr = new Date(start + "T00:00:00");
     const last = new Date(end + "T00:00:00");
-    let dias = 0;
-    let total = 0;
-    let diasConPrecio = 0;
+    let noches = 0;
+    let subtotalNoches = 0;
+    let nochesConPrecio = 0;
     let maxMinimoNoches = 1;
 
-    while (curr <= last) {
+    while (curr < last) {
       const iso = toISO(curr);
-      dias++;
+      noches++;
       const precio = getPrecioDia(iso);
       const info = preciosPorDia[iso];
       if (precio != null) {
-        total += precio;
-        diasConPrecio++;
+        subtotalNoches += precio;
+        nochesConPrecio++;
         if (info && info.minimo_noches && Number(info.minimo_noches) > maxMinimoNoches) {
           maxMinimoNoches = Number(info.minimo_noches);
         }
@@ -369,10 +414,13 @@
       curr.setDate(curr.getDate() + 1);
     }
 
+    const totalFinal = subtotalNoches + tasaLimpieza;
+
     return {
-      dias,
-      total,
-      completo: diasConPrecio === dias && dias > 0,
+      noches,
+      subtotalNoches,
+      totalFinal,
+      completo: nochesConPrecio === noches && noches > 0,
       maxMinimoNoches
     };
   }
@@ -381,7 +429,7 @@
     const t = document.getElementById("toastError");
     t.innerText = msg;
     t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2800);
+    setTimeout(() => t.classList.remove("show"), 3000);
   }
 
   function toISO(d) {
@@ -399,36 +447,37 @@
 
     if (startSelection) {
       bar.classList.add("visible");
-      link.classList.remove("disabled");
 
       const fechaIniFmt = startSelection.split("-").reverse().join("/");
       const labelPersonas = selectedGuests === 2 ? "hasta 2 pers." : `${selectedGuests} pers.`;
+      const textoLimpiezaDetalle = tasaLimpieza > 0 ? ` + ${formatBRL(tasaLimpieza)} limpieza` : "";
 
       if (endSelection) {
         const fechaFinFmt = endSelection.split("-").reverse().join("/");
-        const calc = calcularRango(startSelection, endSelection);
+        const calc = calcularEstadia(startSelection, endSelection);
 
-        priceLabel.innerText = calc.completo ? formatBRL(calc.total) : "Consultar tarifa";
+        priceLabel.innerText = calc.completo ? `Total: ${formatBRL(calc.totalFinal)}` : "Consultar tarifa";
 
-        if (calc.dias < calc.maxMinimoNoches) {
-          countLabel.innerText = `${calc.dias} días • ${labelPersonas} (mín. ${calc.maxMinimoNoches} noches)`;
+        if (calc.noches < calc.maxMinimoNoches) {
+          countLabel.innerText = `${calc.noches} ${calc.noches === 1 ? "noche" : "noches"} (mín. ${calc.maxMinimoNoches}) • ${labelPersonas}`;
           countLabel.style.color = "#dc2626";
         } else {
-          countLabel.innerText = `${calc.dias} ${calc.dias === 1 ? "día" : "días"} • ${labelPersonas}`;
+          countLabel.innerText = `${calc.noches} ${calc.noches === 1 ? "noche" : "noches"}${textoLimpiezaDetalle} • ${labelPersonas}`;
           countLabel.style.color = "var(--selected)";
         }
 
-        const detallePrecioWpp = calc.completo ? ` — Total: ${formatBRL(calc.total)}` : "";
-        const textoWpp = `¡Hola! Quiero reservar del ${fechaIniFmt} al ${fechaFinFmt} (${calc.dias} días, ${labelPersonas})${detallePrecioWpp}.`;
+        const notaLimpiezaWpp = tasaLimpieza > 0 ? ` (incluye ${formatBRL(tasaLimpieza)} de limpieza)` : "";
+        const detallePrecioWpp = calc.completo ? ` — Total: ${formatBRL(calc.totalFinal)}${notaLimpiezaWpp}` : "";
+        const textoWpp = `¡Hola! Quiero reservar entrando el ${fechaIniFmt} y saliendo el ${fechaFinFmt} (${calc.noches} ${calc.noches === 1 ? "noche" : "noches"}, ${labelPersonas})${detallePrecioWpp}.`;
         link.href = `https://wa.me/${MI_TELEFONO}?text=${encodeURIComponent(textoWpp)}`;
       } else {
         const precioUnDia = getPrecioDia(startSelection);
-        priceLabel.innerText = precioUnDia != null ? `${formatBRL(precioUnDia)} / noche` : "Elegí fecha fin";
-        countLabel.innerText = `1 día (${labelPersonas}) • Elegí fin`;
+        priceLabel.innerText = precioUnDia != null ? `${formatBRL(precioUnDia)} / noche` : "Elegí salida";
+        countLabel.innerText = `Entrada ${fechaIniFmt}${tasaLimpieza > 0 ? ` (+ ${formatBRL(tasaLimpieza)} limpieza)` : ""}`;
         countLabel.style.color = "var(--selected)";
 
-        const detalleUnDia = precioUnDia != null ? ` (${formatBRL(precioUnDia)}/noche)` : "";
-        const textoWpp = `¡Hola! Quiero consultar disponibilidad y tarifa desde el ${fechaIniFmt} para ${labelPersonas}${detalleUnDia}.`;
+        const detalleUnDia = precioUnDia != null ? ` (${formatBRL(precioUnDia)}/noche${tasaLimpieza > 0 ? ` + ${formatBRL(tasaLimpieza)} limpieza` : ""})` : "";
+        const textoWpp = `¡Hola! Quiero consultar disponibilidad entrando el ${fechaIniFmt} para ${labelPersonas}${detalleUnDia}.`;
         link.href = `https://wa.me/${MI_TELEFONO}?text=${encodeURIComponent(textoWpp)}`;
       }
     } else {
