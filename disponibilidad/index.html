@@ -5,7 +5,7 @@
   <title>Reserva | Arraial para Argentinos</title>
   <link rel="icon" type="image/jpeg" href="/guia/fotos/arraialLogo.jpeg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f1f5f9;
@@ -94,36 +94,48 @@
     .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 
     .day {
-      min-height: 52px; background: white; border-radius: 9px;
+      min-height: 54px; background: white; border-radius: 9px;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      cursor: pointer; border: 1px solid #e2e8f0; font-size: 0.95rem; font-weight: 800;
+      cursor: pointer; border: 1px solid #e2e8f0; font-size: 0.92rem; font-weight: 800;
       padding: 3px 1px; line-height: 1.15; position: relative;
     }
+
+    /* Tamaño normal en computadora */
     .day .price-tag {
-      font-size: 0.95rem; font-weight: 700; color: #059669; margin-top: 2px; letter-spacing: -0.3px;
+      font-size: 0.7rem; font-weight: 600; color: #059669; margin-top: 2px; letter-spacing: -0.2px;
     }
+
+    /* Más notorio en celular sin romper la estética */
+    @media (max-width: 480px) {
+      .day {
+        min-height: 56px;
+        font-size: 0.9rem;
+      }
+      .day .price-tag {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #047857;
+        letter-spacing: -0.4px;
+      }
+    }
+
     .day.unavailable { background: #f1f5f9; color: #cbd5e1; text-decoration: line-through; cursor: not-allowed; }
     .day.unavailable .price-tag { display: none; }
 
-    /* Día con triángulo rojo arriba / verde abajo: disponible para entrar (check-in) */
-    .day.checkin-only {
-      background: linear-gradient(135deg, #f1f5f9 36%, #ffffff 36%);
-      border-top: 1.5px dashed #94a3b8;
-    }
-
-    /* Día con triángulo verde arriba / rojo abajo: disponible SOLO para salir (check-out) */
+    /* Día con triángulo verde arriba / rojo abajo: visible SIEMPRE como disponible solo para salida */
     .day.checkout-candidate {
-      background: linear-gradient(135deg, #ffffff 55%, #f1f5f9 55%);
-      color: var(--selected);
+      background: linear-gradient(135deg, #ffffff 54%, #f1f5f9 54%);
+      color: #0369a1;
       border: 1.5px dashed #38bdf8;
       text-decoration: none;
       cursor: pointer;
     }
     .day.checkout-candidate .price-tag {
       display: block;
-      font-size: 0.62rem;
+      font-size: 0.65rem;
       font-weight: 700;
       color: #0284c7;
+      letter-spacing: 0;
     }
 
     .day.empty { background: transparent; border: none; cursor: default; }
@@ -223,7 +235,6 @@
   let selectedGuests = 2;
   let unavailableDates = [];
   let checkoutOnlyDates = [];
-  let checkinOnlyDates = [];
   let preciosPorDia = {};
   let tasaLimpieza = 0;
   const MI_TELEFONO = "543515472701";
@@ -271,11 +282,9 @@
         if (Array.isArray(dispData)) {
           unavailableDates = dispData;
           checkoutOnlyDates = [];
-          checkinOnlyDates = [];
         } else {
           unavailableDates = dispData.unavailable || [];
           checkoutOnlyDates = dispData.checkout_only || [];
-          checkinOnlyDates = dispData.checkin_only || [];
         }
       }
       if (resPrecios.ok) {
@@ -326,27 +335,23 @@
 
       const isPast = dateObj < today;
       const isUnavailable = unavailableDates.includes(iso);
-      const isCheckoutOnly = checkoutOnlyDates.includes(iso);
-      const isCheckinOnly = checkinOnlyDates.includes(iso);
-      const canActAsCheckout = !isPast && isCheckoutOnly && startSelection && !endSelection && iso > startSelection && checkIfStayIsFree(startSelection, iso);
+      const isCheckoutOnly = !isPast && checkoutOnlyDates.includes(iso);
 
       const precio = getPrecioDia(iso);
       let tagHtml = "";
-      if (canActAsCheckout || (iso === endSelection && isCheckoutOnly)) {
+
+      // Si es día de salida (elegido como fin o marcado como checkout_only), no muestra precio de noche
+      if (iso === endSelection || isCheckoutOnly) {
         tagHtml = `<span class="price-tag">Salida</span>`;
       } else if (precio != null) {
         tagHtml = `<span class="price-tag">${formatCellPrice(precio)}</span>`;
       }
       card.innerHTML = `<span>${day}</span>${tagHtml}`;
 
-      if (isPast || (isUnavailable && !canActAsCheckout && iso !== endSelection)) {
+      if (isPast || (isUnavailable && !isCheckoutOnly)) {
         card.classList.add("unavailable");
-        if (isCheckoutOnly && !isPast) {
-          card.onclick = () => showToastError("ℹ Ese día entra una reserva por la tarde; solo podés elegirlo como fecha de salida");
-        }
       } else {
-        if (isCheckinOnly && !isUnavailable) card.classList.add("checkin-only");
-        if (canActAsCheckout) card.classList.add("checkout-candidate");
+        if (isCheckoutOnly) card.classList.add("checkout-candidate");
         if (iso === startSelection) card.classList.add("range-start");
         if (iso === endSelection) card.classList.add("range-end");
         if (startSelection && endSelection && iso > startSelection && iso < endSelection) card.classList.add("range-middle");
@@ -355,15 +360,15 @@
           if (iso === startSelection || iso === endSelection) {
             startSelection = null; endSelection = null;
           } else if (!startSelection || (startSelection && endSelection)) {
-            if (isUnavailable) {
-              showToastError("ℹ Ese día solo está disponible como fecha de salida");
+            if (isCheckoutOnly) {
+              showToastError("ℹ Ese día entra una reserva por la tarde; solo podés elegirlo como fecha de salida");
               return;
             }
             startSelection = iso; endSelection = null;
           } else {
             if (iso < startSelection) {
-              if (isUnavailable) {
-                showToastError("ℹ Ese día solo está disponible como fecha de salida");
+              if (isCheckoutOnly) {
+                showToastError("ℹ Ese día entra una reserva por la tarde; solo podés elegirlo como fecha de salida");
                 return;
               }
               startSelection = iso;
